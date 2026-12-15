@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spot the Difference — Three Little Worlds</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><circle cx="17" cy="17" r="11" fill="none" stroke="#ffd166" stroke-width="4"/><circle cx="33" cy="33" r="11" fill="none" stroke="#4cc9f0" stroke-width="4"/><circle cx="17" cy="17" r="3.5" fill="#ffd166"/><path d="M33 27v12M27 33h12" stroke="#4cc9f0" stroke-width="3.5" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <h1>Spot the Difference</h1>
+      <p class="tagline">Three little worlds · seven secrets in each</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="soundBtn" class="icon-btn" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+    <button id="restartBtn" class="btn ghost" title="Restart this level (R)">↺ Restart</button>
+    <button id="hintBtn" class="btn hint" title="Reveal one difference (H)">💡 Hint <span id="hintCount" class="pill">3</span></button>
+  </div>
+</header>
+
+<nav class="levels" id="levelTabs" aria-label="Choose a level"></nav>
+
+<section class="hud" aria-label="Game status">
+  <div class="hud-card"><span class="hud-label">Found</span><span class="hud-value" id="foundVal">0 / 7</span>
+    <div class="progress" id="progressDots" aria-hidden="true"></div>
+  </div>
+  <div class="hud-card"><span class="hud-label">Time</span><span class="hud-value mono" id="timeVal">00:00</span><span class="hud-sub" id="parVal"></span></div>
+  <div class="hud-card"><span class="hud-label">Score</span><span class="hud-value" id="scoreVal">0</span><span class="hud-sub" id="comboVal"></span></div>
+  <div class="hud-card"><span class="hud-label">Misses</span><span class="hud-value" id="missVal">0</span><span class="hud-sub">−25 pts each</span></div>
+</section>
+
+<p class="instruction" id="instruction">Click a spot that differs between the two pictures. You can click on either side.</p>
+
+<main class="boards">
+  <figure class="board-wrap">
+    <figcaption><span class="side-badge left">Original</span><span class="scene-name" id="sceneNameL"></span></figcaption>
+    <div class="board" id="boardL" role="button" aria-label="Original picture. Click where it differs from the other picture." tabindex="0"></div>
+  </figure>
+  <div class="vs" aria-hidden="true">≠</div>
+  <figure class="board-wrap">
+    <figcaption><span class="side-badge right">Changed</span><span class="scene-name" id="sceneNameR"></span></figcaption>
+    <div class="board" id="boardR" role="button" aria-label="Changed picture. Click where it differs from the other picture." tabindex="0"></div>
+  </figure>
+</main>
+
+<footer class="foot">
+  <span>Keys: <kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>1</kbd>–<kbd>3</kbd> levels</span>
+  <span class="foot-note">Every scene is drawn in code (SVG) — no images, works fully offline.</span>
+</footer>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="stars" id="stars" aria-hidden="true">★★★</div>
+    <h2 id="modalTitle">Level complete!</h2>
+    <p class="modal-sub" id="modalSub"></p>
+    <div class="stat-grid">
+      <div><span>Time</span><strong id="statTime">–</strong></div>
+      <div><span>Score</span><strong id="statScore">–</strong></div>
+      <div><span>Misses</span><strong id="statMiss">–</strong></div>
+      <div><span>Hints used</span><strong id="statHints">–</strong></div>
+    </div>
+    <p class="best" id="bestLine"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="replayBtn">↺ Replay</button>
+      <button class="btn primary" id="nextBtn">Next level →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
