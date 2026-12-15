@@ -1,5 +1,6 @@
 "use strict";
-/* Spot the Difference — Three Little Worlds
+/* Spot the Difference — Three Little Worlds (make.fun entry build)
+   Three scenes, seven differences each: find them all against the clock.
    Every scene is hand-drawn SVG generated in code. No external assets.
    Each scene function takes v=0 (original) or v=1 (changed) and flips
    exactly the seven details listed in that level's `diffs` array. */

@@ -1,5 +1,7 @@
 # Spot the Difference — Three Little Worlds
 
+![make.fun](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)
+
 A polished, fully offline spot-the-difference game for the desktop browser.
 Every scene is **drawn in code as SVG** — there are no image assets and no
 external dependencies, so it runs anywhere with a browser.
